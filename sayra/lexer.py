@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 
 KEYWORDS = {
-    "let", "print", "if", "else", "while", "fn", "return", "true", "false",
+    "let", "print", "if", "else", "while", "fn", "return", "true", "false", "for", "in",
 }
 
 SINGLE = {

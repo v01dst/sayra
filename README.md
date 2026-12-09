@@ -27,7 +27,7 @@ As a library: `from sayra import run; run("print 1 + 2")` returns `["3"]`.
 | Variables | `let x = 5`, reassign `x = x + 1` |
 | Output | `print expr` |
 | Conditionals | `if cond { ... } else { ... }` |
-| Loops | `while cond { ... }` |
+| Loops | `while cond { ... }`, `for x in xs { ... }` |
 | Functions | `fn name(a, b) { return expr }` (closures, recursion) |
 | Types | numbers (`3`, `3.5`), strings `"..."`, booleans `true`/`false`, lists `[1, 2]` |
 | Operators | `+ - * / %`, `== != < <= > >=`, `&& || !`, unary `-` |

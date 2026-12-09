@@ -94,6 +94,14 @@ class While:
 
 
 @dataclass
+class For:
+    var: str
+    iterable: object
+    body: list
+    line: int = 0
+
+
+@dataclass
 class FnDef:
     name: str
     params: list
@@ -191,6 +199,12 @@ class Parser:
             self.advance()
             cond = self.parse_expression()
             return While(cond, self.parse_block(), tok.line)
+        if tok.type == "FOR":
+            self.advance()
+            var = self.expect("IDENT", "a loop variable").value
+            self.expect("IN", "'in'")
+            iterable = self.parse_expression()
+            return For(var, iterable, self.parse_block(), tok.line)
         if tok.type == "FN":
             self.advance()
             name = self.expect("IDENT", "a function name").value

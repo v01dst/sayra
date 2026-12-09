@@ -76,6 +76,18 @@ class TestSayra(unittest.TestCase):
                      input_fn=lambda prompt="": "sam")
         self.assertEqual(result, ["hi sam"])
 
+    def test_for_loop_range(self):
+        src = "let s = 0\nfor i in range(5) { s = s + i }\nprint s"
+        self.assertEqual(self.out(src), ["10"])
+
+    def test_for_over_list_and_string(self):
+        src = 'let out = ""\nfor c in "abc" { out = out + c + "." }\nprint out\nfor x in [1, 2] { print x }'
+        self.assertEqual(self.out(src), ["a.b.c.", "1", "2"])
+
+    def test_for_bad_iterable(self):
+        with self.assertRaises(SayraRuntimeError):
+            self.out("for x in 5 { print x }")
+
 
 if __name__ == "__main__":
     unittest.main()

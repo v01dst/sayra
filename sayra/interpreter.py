@@ -3,7 +3,7 @@
 from .lexer import Lexer
 from .parser import (
     Parser, Literal, Name, ListLit, Index, Call, Unary, Binary,
-    Let, Assign, ExprStmt, Print, If, While, FnDef, Return,
+    Let, Assign, ExprStmt, Print, If, While, For, FnDef, Return,
 )
 
 
@@ -185,6 +185,18 @@ class Interpreter:
                 if iterations > self.max_iterations:
                     raise SayraRuntimeError("while loop iteration limit exceeded", stmt.line)
                 self.execute_block(stmt.body, Environment(env))
+        elif isinstance(stmt, For):
+            iterable = self.evaluate(stmt.iterable, env)
+            if isinstance(iterable, str):
+                items = list(iterable)
+            elif isinstance(iterable, list):
+                items = iterable
+            else:
+                raise SayraRuntimeError("for loop expects a list or string", stmt.line)
+            for item in items:
+                loop_env = Environment(env)
+                loop_env.define(stmt.var, item)
+                self.execute_block(stmt.body, loop_env)
         elif isinstance(stmt, FnDef):
             env.define(stmt.name, SayraFunction(stmt, env))
         elif isinstance(stmt, Return):
