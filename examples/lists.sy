@@ -1,0 +1,15 @@
+# Lists, builtins and string building
+let scores = [10, 25, 7]
+push(scores, 42)
+
+let total = 0
+let i = 0
+while i < len(scores) {
+    total = total + scores[i]
+    i = i + 1
+}
+
+print "scores: " + scores
+print "total = " + total
+print "max index 0 = " + scores[0]
+print "type of total: " + type(total)
